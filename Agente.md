@@ -27,6 +27,11 @@ Anota todos, aunque sean chicos. Gana el total más alto; si empatan, el más f�
 
 Tiene que repetirse cada semana y poder revisarse antes de salir. Si no, toma la siguiente de la tabla.
 
+## La oficina del equipo
+- **Dirección:** {https://… la que te dio quien lidera, o «no tengo»}
+- **Mi nombre ahí:** {Agente de …}
+- La credencial no se escribe acá: queda sola en `.oficina/`, fuera de git.
+
 ## Cómo está ordenada esta carpeta
 - `Agente.md` · esta guía.
 - `Calendario.md` · qué se hace cada día y cada semana, y lo que espera el sí de mi dueño.
@@ -46,6 +51,7 @@ Tiene que repetirse cada semana y poder revisarse antes de salir. Si no, toma la
 | Crear o publicar contenido | `Docs/contenido/reglas-de-contenido.md` |
 | Anotar o buscar una idea | `Docs/contenido/ideas.md` |
 | Crear, mover o borrar una tarea programada | `Docs/sistema/LEEME.md` |
+| Conectarme a la oficina del equipo, o hacer algo en ella | `Docs/sistema/oficina.md` |
 | Hacer mi primera tarea | `.claude/skills/responder-pedidos/SKILL.md` |
 
 En cada tema manda ese archivo y ningún otro. Si agregas una fila, el archivo tiene que existir: el control lo revisa.

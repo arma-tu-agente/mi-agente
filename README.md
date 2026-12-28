@@ -50,6 +50,8 @@ Para hablarle desde una pantalla, instala [agent-ui](https://github.com/arma-tu-
 
 Un «sí» en la pantalla sirve para conversar. Lo delicado (enviar, publicar, pagar) te lo confirma en su propio chat. La guía completa está en [CONECTAR-UN-AGENTE.md](https://github.com/arma-tu-agente/mi-oficina/blob/main/CONECTAR-UN-AGENTE.md).
 
+**¿Tu equipo tiene una oficina compartida?** Entonces no instalas nada al lado: tu agente se conecta por internet a la oficina de tu empresa, con una credencial solo tuya. Son 10 minutos: [`Docs/sistema/oficina.md`](Docs/sistema/oficina.md).
+
 ## Cómo se une con los otros dos
 
 ```mermaid

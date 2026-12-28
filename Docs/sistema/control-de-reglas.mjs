@@ -23,7 +23,7 @@ const REGLAS = {
   largoAgente: 100,  // líneas de cada .claude/agents/*.md
   largoDoc: 150,     // líneas de cualquier otro .md de Docs/
   // lo único que puede estar en la entrada de la carpeta
-  entrada: ['Agente.md', 'Calendario.md', 'CLAUDE.md', 'README.md', 'Docs', 'Historia', '.claude', '.git', '.gitignore', '.DS_Store', 'LICENSE'],
+  entrada: ['Agente.md', 'Calendario.md', 'CLAUDE.md', 'README.md', 'Docs', 'Historia', '.claude', '.git', '.gitignore', '.oficina', '.DS_Store', 'LICENSE'],
   // palabras que tu dueño no quiere ver escritas (en minúsculas)
   palabrasProhibidas: [],
 }

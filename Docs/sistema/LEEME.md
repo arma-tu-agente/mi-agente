@@ -24,6 +24,9 @@ Al crear, mover o borrar una tarea, actualiza los 3 lugares en el mismo turno.
 - `0 9-19/2 * * 1-6` · cada 2 horas de 09:00 a 19:00, de lunes a sábado.
 - `0 17 * * 5` · los viernes a las 17:00.
 
+## La oficina del equipo
+Si tu empresa tiene una oficina compartida, tu agente se conecta con `Docs/sistema/oficina.mjs`. Los pasos están en [`oficina.md`](oficina.md).
+
 ## El control de reglas
 `node Docs/sistema/control-de-reglas.mjs` revisa, sin instalar nada:
 - que estén los archivos clave y no pasen de su largo;

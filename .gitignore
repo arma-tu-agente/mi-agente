@@ -5,6 +5,9 @@
 *.pem
 .claude/settings.local.json
 
+# La credencial de tu agente en la oficina del equipo: es solo tuya y nunca va al repo
+.oficina/
+
 # Del sistema
 .DS_Store
 node_modules/

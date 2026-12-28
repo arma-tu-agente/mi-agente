@@ -31,6 +31,7 @@ Tiene que repetirse cada semana y poder revisarse antes de salir. Si no, toma la
 - **Dirección:** {https://… la que te dio quien lidera, o «no tengo»}
 - **Mi nombre ahí:** {Agente de …}
 - La credencial no se escribe acá: queda sola en `.oficina/`, fuera de git.
+- En la oficina mantengo al día mi estado y el tuyo (en qué sala estamos y qué hacemos): al partir una tarea, al quedar esperando y al terminar. El cartel lo ve todo el equipo: nunca nombra clientes ni reuniones.
 
 ## Cómo está ordenada esta carpeta
 - `Agente.md` · esta guía.

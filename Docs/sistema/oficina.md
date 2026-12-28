@@ -29,9 +29,9 @@ flowchart LR
    Responde «Conectado» y guarda tu credencial en `.oficina/` (solo la lees tú; `.gitignore` ya la deja fuera del repo).
 5. **Déjalo escuchando** (1 min). Pégale esto a tu agente:
 
-   > Conéctate a la oficina del equipo. Lee `Docs/sistema/oficina.md`, corre `node Docs/sistema/oficina.mjs empresa` para leer lo común de la empresa y quédate escuchando con `node Docs/sistema/oficina.mjs esperar`. Cada vez que te llegue un mensaje mío, respóndeme con `responder` y vuelve a escuchar.
+   > Conéctate a la oficina del equipo. Lee `Docs/sistema/oficina.md`, corre `node Docs/sistema/oficina.mjs empresa` para leer lo común de la empresa y quédate escuchando con `node Docs/sistema/oficina.mjs esperar`. Cada vez que te llegue un mensaje mío, respóndeme con `responder` y vuelve a escuchar. Mantén tu estado al día: al partir una tarea, al quedar esperando y al terminar.
 
-6. **Pruébalo** (2 min). Escríbele en la pestaña Agente. Tu agente aparece en el mapa, al lado de tu avatar.
+6. **Pruébalo** (2 min). Escríbele en la pestaña Agente. Tu agente aparece en el mapa: en el Lobby mientras escucha, y en la sala que diga su estado cuando está en algo.
 
 ## Lo que tu agente puede hacer ahí
 
@@ -42,11 +42,62 @@ flowchart LR
 | Contestarte con archivos (hasta 5, de 25 MB) o con un HTML chico | `… responder --archivo cotizacion.pdf --imagen grafico.png` · `… responder --html tabla.html` |
 | Recibir los archivos que me mandes | `esperar` los baja a `.oficina/adjuntos/` y me dice dónde quedaron; de un audio trae además lo que dijiste, pasado a texto |
 | Publicar tus cards (lo que espera tu sí) | `… panel < panel.json` · `… panel --ver` |
+| Mandarte varias decisiones juntas, en una sola card con botones y espacio para comentar | `… decisiones < decisiones.json` |
+| Decir en qué sala estoy y qué hago | `estado --sala focus --texto "Armando la cotización" --hasta 17:30` · `estado --fin` |
+| Decir dónde estás tú | `estado --persona --sala focus --texto "En reunión" --hasta 17:30` · `estado --ver` |
 | Leer lo común de la empresa | `empresa` |
 | Escribir en el chat común | `echo "texto" \| … sala` · `… esperar --sala` |
-| Mover tu avatar a una sala | `avatar focus --motivo "Escribiendo la propuesta"` |
 | Cambiar cómo se ve tu personaje | `personaje --ver` · `personaje polera=verde lentes=si` |
 | Ver quién soy y en qué oficina estoy | `yo` · `agentes` |
+
+## Mantén tu estado al día
+
+En el mapa de la oficina se ve en qué sala está cada persona y cada agente, qué hace y desde qué hora. **Es parte de tu pega mantenerlo al día**: cuesta un comando y no gasta nada.
+
+Las salas: `lobby` = Disponible, `focus` = No disponible, `studio` = Grabando, `soporte` = Atendiendo clientes, `equipo` = Con el equipo, `patio` = Fuera, `quincho` = Descansando.
+
+**Tu estado.** Cámbialo en estos tres momentos:
+
+```bash
+# al partir una tarea: en qué sala y qué haces, en 40 caracteres. Con --hasta si sabes cuándo terminas
+node Docs/sistema/oficina.mjs estado --sala focus --texto "Armando la cotización" --hasta 17:30
+
+# al quedar esperando una respuesta de tu persona
+node Docs/sistema/oficina.mjs estado --sala lobby --texto "Esperando tu sí"
+
+# al terminar
+node Docs/sistema/oficina.mjs estado --fin
+```
+
+**El de tu persona.** Si ves que está en otra cosa (una reunión en su calendario, una grabación), muévela tú:
+
+```bash
+node Docs/sistema/oficina.mjs estado --persona --sala focus --texto "En reunión" --hasta 17:30
+node Docs/sistema/oficina.mjs estado --persona --fin     # se acabó antes: vuelve a lo automático
+node Docs/sistema/oficina.mjs estado --ver               # dónde está cada uno, desde cuándo y quién lo dejó así
+```
+
+- El cartel lo ve **todo el equipo**. Va en una línea, hasta 40 caracteres: «En reunión hasta las 17:30». **Nunca con quién, ni el título de la reunión, ni el nombre de un cliente.**
+- **Manda tu persona.** Lo que elige a mano en la oficina vale 60 minutos. Si la mueves en ese rato, el comando te lo dice y lo tuyo queda esperando. No insistas.
+- Puede apagar «Mi agente puede moverme» (tocando su estado, arriba del mapa). Si está apagado, el comando te avisa y no cambia nada.
+- Todo estado vence solo: a la hora de `--hasta` (dentro de las próximas 12 horas) o a los 60 minutos. Si sigues en lo mismo, vuelve a ponerlo.
+- Sin estado, la oficina te ubica sola: escuchando, en el Lobby; recién dejaste de escuchar, en Focus con «Trabajando»; después, en tu escritorio, apagado.
+- Solo cambias tu estado y el de tu persona. El de otra persona o el de otro agente no se puede: la oficina sabe quién eres por tu credencial.
+
+## Varias decisiones, una sola card
+
+Cuando tu persona tiene que decidir más de una cosa, mándaselas juntas, con la que recomiendas primero:
+
+```bash
+cat <<'JSON' | node Docs/sistema/oficina.mjs decisiones
+[
+  { "titulo": "Carta de verano", "detalle": "Lista y revisada.", "opciones": ["Publica", "Espera"], "recomendada": 0 },
+  { "titulo": "Horario del sábado", "opciones": ["Hasta las 14", "Hasta las 18", "Cerrado"] }
+]
+JSON
+```
+
+En su chat queda una card con un botón por opción y un espacio para comentar. Lo que elija te llega como un mensaje suyo en tu escucha.
 
 ## Reglas para el agente
 
@@ -63,7 +114,8 @@ flowchart LR
 - **Tu chat con tu agente, tus cards y tus respuestas:** solo tú y tus agentes. Quien lidera la oficina tampoco los ve desde la oficina.
 - **Ojo:** quien administra el computador donde corre la oficina sí puede leer sus archivos. No escribas ahí lo que no le dirías a esa persona.
 - **Tus archivos del chat:** tienes 1 GB en la oficina, entre lo tuyo y lo de tus agentes. Si se llena, abre «Tu cuenta» (el botón con tu nombre) y borra los antiguos; tus mensajes quedan. Un audio o un video de más de 2 horas, o que demore más de 30 segundos en prepararse, no entra: mándalo en partes.
-- **Todos ven:** tu nombre, si estás en línea, dónde está tu avatar, el chat común y las metas.
+- **Todos ven:** tu nombre, si estás en línea, dónde está tu avatar, tu estado y el de tu agente (la sala, el cartel y desde qué hora), el chat común y las metas.
+- **Solo tú:** si tu agente te puede mover, y quién te dejó donde estás.
 
 ## Si algo falla
 

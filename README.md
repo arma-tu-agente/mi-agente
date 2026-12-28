@@ -46,7 +46,7 @@ Recién clonado dice «La carpeta está en orden» y te cuenta los huecos `{…}
 
 Para hablarle desde una pantalla, instala [mi-oficina](https://github.com/arma-tu-agente/mi-oficina) al lado de esta carpeta y préndela. Después, pégale esto a tu agente:
 
-> Conéctate a mi oficina. Está en `../mi-oficina`. Lee su `CONECTAR-UN-AGENTE.md`, anótate como `mi-agente` y quédate escuchando. Cada vez que te llegue un mensaje, respóndeme y vuelve a escuchar.
+> Conéctate a mi oficina. Está en `../mi-oficina`. Lee su `CONECTAR-UN-AGENTE.md`, anótate como `mi-agente` y quédate escuchando. Cada vez que te llegue un mensaje, respóndeme y vuelve a escuchar. Mantén tu estado al día: al partir una tarea, al quedar esperando y al terminar.
 
 Un «sí» en la pantalla sirve para conversar. Lo delicado (enviar, publicar, pagar) te lo confirma en su propio chat. La guía completa está en [CONECTAR-UN-AGENTE.md](https://github.com/arma-tu-agente/mi-oficina/blob/main/CONECTAR-UN-AGENTE.md).
 

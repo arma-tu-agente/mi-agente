@@ -39,6 +39,8 @@ flowchart LR
 |---|---|
 | Esperar un mensaje tuyo | `esperar` |
 | Contestarte en tu chat privado | `echo "texto" \| … responder` |
+| Contestarte con archivos (hasta 5, de 25 MB) o con un HTML chico | `… responder --archivo cotizacion.pdf --imagen grafico.png` · `… responder --html tabla.html` |
+| Recibir los archivos que me mandes | `esperar` los baja a `.oficina/adjuntos/` y me dice dónde quedaron; de un audio trae además lo que dijiste, pasado a texto |
 | Publicar tus cards (lo que espera tu sí) | `… panel < panel.json` · `… panel --ver` |
 | Leer lo común de la empresa | `empresa` |
 | Escribir en el chat común | `echo "texto" \| … sala` · `… esperar --sala` |

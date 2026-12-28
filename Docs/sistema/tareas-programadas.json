@@ -1,0 +1,30 @@
+{
+  "_doc": "Respaldo de las tareas programadas. Cada tarea también va en Calendario.md con su id, y su contenido vive en la guía. Al crear, mover o borrar una tarea, actualiza los 3 lugares en el mismo turno. Ver Docs/sistema/LEEME.md.",
+  "zona_horaria": "{tu zona horaria, por ejemplo America/Santiago}",
+  "tareas": {
+    "resumen-de-la-manana": {
+      "ejemplo": true,
+      "nombre": "Resumen de la mañana",
+      "cron": "30 8 * * *",
+      "guia": "Docs/ventas/guion-de-mensajes.md",
+      "lo_hace": "agente principal",
+      "prompt": "Primero lee Agente.md y Calendario.md: mandan sobre este texto. Arma un resumen corto para tu dueño, de máximo 5 líneas: consultas nuevas desde ayer, lo que espera su sí (sección «Espera el sí de mi dueño» de Calendario.md) y lo que vence hoy. No envíes nada a clientes. Anota en Historia/bitacora.md que lo hiciste."
+    },
+    "revisar-consultas": {
+      "ejemplo": true,
+      "nombre": "Revisar consultas de pedidos",
+      "cron": "0 9-19/2 * * 1-6",
+      "guia": ".claude/skills/responder-pedidos/SKILL.md",
+      "lo_hace": "skill responder-pedidos, con el agente revisor",
+      "prompt": "Primero lee Agente.md. Revisa las consultas nuevas y, para cada una, sigue el skill responder-pedidos: deja la respuesta en borrador, pásala por el agente revisor y agrégala a «Espera el sí de mi dueño» en Calendario.md. No envíes nada. Si no hay consultas nuevas, no hagas nada y no avises."
+    },
+    "cierre-de-semana": {
+      "ejemplo": true,
+      "nombre": "Cierre de la semana",
+      "cron": "0 17 * * 5",
+      "guia": "Docs/sistema/LEEME.md",
+      "lo_hace": "agente principal",
+      "prompt": "Primero lee Agente.md. Con Historia/bitacora.md de esta semana, cuenta cuántas consultas llegaron, cuántas quedaron listas a tiempo y cuántas corrigió tu dueño. Propón UNA mejora a una regla o al skill, con el archivo exacto que cambiarías. No cambies nada sin su sí. Anota el cierre en Historia/bitacora.md."
+    }
+  }
+}

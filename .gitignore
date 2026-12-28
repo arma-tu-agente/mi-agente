@@ -1,0 +1,10 @@
+# Claves y configuración local: nunca al repo
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+
+# Del sistema
+.DS_Store
+node_modules/

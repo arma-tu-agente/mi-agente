@@ -1,67 +1,80 @@
 # mi-agente
 
-**La plantilla para armar tu agente personal con el Método Arma Tu Agente.**
-Clónala, llena los huecos `{…}` y tu agente queda con la misma estructura que usan todos los agentes del método.
+**La carpeta para armar tu propio agente de IA con el Método Arma Tu Agente, para quien tiene un negocio y no programa.**
+
+¡Tu primer agente parte con una sola tarea!
+
+![Una conversación con tu agente, con sus preguntas al costado](Docs/captura.png)
+
+## Qué puedes hacer
+
+- **Anota:** escribir quién eres y tus procesos, y elegir **uno** para partir.
+- **Relata:** contarle cómo haces esa tarea y qué nunca puede hacer sin tu sí.
+- **Monta:** probarlo con 3 casos reales, sin enviar nada.
+- **Activa:** darle un horario para que deje el trabajo listo y tú lo revises.
+- **Revisar el orden:** un control te dice qué falta y qué quedó mal puesto.
+
+Trae un ejemplo completo de una pastelería ficticia. Bórralo cuando pongas lo tuyo.
+
+## Pártelo en 5 minutos
+
+En 5 minutos queda abierto y preguntándote; llenarlo toma más, y va a tu ritmo. Necesitas un Mac, [Claude Code](https://code.claude.com/docs) con tu cuenta, [Node](https://nodejs.org) (para el control), Git y acceso a este repo (es privado: entra con la cuenta de GitHub que invitaron).
+
+En la Terminal:
+
+```bash
+git clone https://github.com/arma-tu-agente/mi-agente.git
+cd mi-agente
+claude
+```
+
+Cuando abra Claude, pégale esto:
+
+> Vamos a armar mi agente con el Método Arma Tu Agente. Lee `Agente.md` y guíame por los 4 pasos, de a una pregunta. No pases al siguiente paso sin mi sí. No conectes nada, no envíes nada y no inventes: si falta algo, pregúntame.
+
+Al terminar cada paso, corre el control en otra ventana de la Terminal, dentro de la carpeta:
+
+```bash
+node Docs/sistema/control-de-reglas.mjs
+```
+
+Recién clonado dice «La carpeta está en orden» y te cuenta los huecos `{…}` que faltan por llenar.
+
+**Por dónde mirar:** [`Agente.md`](Agente.md) es la puerta de entrada y dice qué archivo manda en cada tema. [`Calendario.md`](Calendario.md) dice qué toca y cuándo. Para que parta solo: [`Docs/sistema/LEEME.md`](Docs/sistema/LEEME.md).
+
+## Conecta tu agente
+
+Para hablarle desde una pantalla, instala [agent-ui](https://github.com/arma-tu-agente/agent-ui) o [mi-oficina](https://github.com/arma-tu-agente/mi-oficina) al lado de esta carpeta y préndela. Después, pégale esto a tu agente (con agent-ui, cambia la ruta):
+
+> Conéctate a mi oficina. Está en `../mi-oficina`. Lee su `CONECTAR-UN-AGENTE.md`, anótate como `mi-agente` y quédate escuchando. Cada vez que te llegue un mensaje, respóndeme y vuelve a escuchar.
+
+Un «sí» en la pantalla sirve para conversar. Lo delicado (enviar, publicar, pagar) te lo confirma en su propio chat. La guía completa está en [CONECTAR-UN-AGENTE.md](https://github.com/arma-tu-agente/mi-oficina/blob/main/CONECTAR-UN-AGENTE.md).
+
+## Cómo se une con los otros dos
 
 ```mermaid
 flowchart LR
-    A["A · Anota<br/>tus procesos y elige uno"] --> R["R · Relata<br/>cómo lo haces, con límites"]
-    R --> M["M · Monta<br/>conéctalo y pruébalo"]
-    M --> A2["A · Activa<br/>parte solo, tú lo revisas"]
-    A2 -. "cada error se vuelve una regla" .-> R
+    T["Tú"] <--> P["La pantalla<br/>agent-ui o mi-oficina"]
+    P <--> D[("Carpeta de datos<br/>en tu computador")]
+    D <-->|"chat.mjs"| A["mi-agente<br/>tu agente, en Claude Code"]
 ```
 
-## Los 4 pasos y dónde vive cada uno
+- **mi-agente** (este repo): el agente. Lo que sabe, lo que hace y lo que nunca hace sin tu sí.
+- [**agent-ui**](https://github.com/arma-tu-agente/agent-ui): la pantalla para hablarle: chat, cards y metas.
+- [**mi-oficina**](https://github.com/arma-tu-agente/mi-oficina): esa misma pantalla, más tu día, el mapa, Operaciones y Studio.
 
-| Paso | Qué haces | Dónde queda escrito |
-|---|---|---|
-| **A · Anota** | Anotas quién eres, todos tus procesos, les pones nota de 1 a 3 y eliges **uno** | `Agente.md` (quién soy, mis procesos, mi primera tarea) |
-| **R · Relata** | Cuentas la última vez que hiciste esa tarea: pasos, dónde está la información, qué sí y qué no | `.claude/skills/<tu-tarea>/SKILL.md` y `Docs/` (marca, servicios, ventas, contenido) |
-| **M · Monta** | Lo conectas a tus herramientas y lo pruebas con 3 casos reales, sin enviar nada | `.claude/skills/<tu-tarea>/casos-de-prueba.md` y `.claude/agents/` |
-| **A · Activa** | Le das horario, parte solo y tú revisas lo que deja listo | `Calendario.md`, `Docs/sistema/tareas-programadas.json` e `Historia/` |
+Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guardan los datos de la misma forma, así que puedes cambiarte después: parte la otra con la misma carpeta en `OFICINA_DATOS`.
 
-## Así está ordenada la carpeta
+## Dónde quedan tus datos
 
-```text
-mi-agente/
-├── Agente.md            ← la puerta de entrada: se lee primero, siempre
-├── Calendario.md        ← qué se hace cada día y cada semana
-├── CLAUDE.md            ← dos líneas que mandan a Agente.md
-├── Docs/                ← lo que tu agente sabe
-│   ├── marca/           ← quién eres y cómo hablas
-│   ├── servicios/       ← qué ofreces y qué puede decir
-│   ├── ventas/          ← cómo responde y a quién
-│   ├── contenido/       ← reglas de lo que publicas e ideas
-│   └── sistema/         ← tareas programadas y el control de reglas
-├── Historia/            ← decisiones con fecha y lo que dejó de valer
-└── .claude/
-    ├── agents/          ← quién hace el trabajo (subagentes)
-    └── skills/          ← cómo se hace cada tarea (una receta por tarea)
-```
+- **En esta carpeta, en tu computador.** Son archivos de texto que puedes abrir y corregir. Solo llegan a GitHub si tú los subes.
+- **Lo que sí sale:** tu agente corre en Claude Code: lo que lee para trabajar, incluidos tus mensajes, lo procesa Claude en internet, con tu cuenta. Si le conectas otras herramientas, como tu correo, también se comunica con ellas.
+- **Qué nunca va acá:** claves, contraseñas, contratos ni datos de clientes. Anota solo **dónde** están.
 
-**Una regla para todo:** en cada tema manda un solo archivo, y `Agente.md` dice cuál.
+## Si algo falla
 
-## Para partir (15 minutos)
-
-1. Clona este repo con el nombre de tu agente y ábrelo en Claude Code.
-2. Pégale este texto:
-   > Vamos a armar mi agente con el Método Arma Tu Agente. Lee `Agente.md` y guíame por los 4 pasos, de a una pregunta. No pases al siguiente paso sin mi sí. No conectes nada, no envíes nada y no inventes: si falta algo, pregúntame.
-3. Cuando termines un paso, corre el control:
-   ```bash
-   node Docs/sistema/control-de-reglas.mjs
-   ```
-   Te dice qué falta, qué se pasó de largo y cuántos huecos `{…}` quedan por llenar. No necesita instalar nada.
-
-Todo lo que viene de ejemplo es de una **pastelería ficticia** y está marcado «Ejemplo». Bórralo cuando pongas lo tuyo.
-
-## Conectarse a una oficina
-
-Tu agente puede escuchar y responder en la **oficina** de su dueño: una pantalla donde la persona le escribe y él contesta.
-Se anota una vez con su nombre y de qué se ocupa, queda escuchando sin gastar nada y responde corto cuando le llega un mensaje.
-Lo que se dice en la oficina sirve para conversar y tomar pedidos; lo que necesita aprobación se confirma igual en su propio chat.
-Cada agente ve solo su conversación, y nunca escribe claves ni datos de clientes en ella.
-Los pasos están en la guía [`CONECTAR-UN-AGENTE.md`](https://github.com/serviciosvillelabs-arma-tu-agente/mi-oficina/blob/main/CONECTAR-UN-AGENTE.md) de Mi oficina.
-
-## Qué nunca va en este repo
-
-Claves, contraseñas, correos o teléfonos de clientes, contratos ni datos personales. Si tu agente los necesita, viven fuera de la carpeta (en las herramientas que conecta) y aquí solo se nombra **dónde** están.
+- **Al clonar pide usuario o no encuentra el repo:** es privado. Entra a GitHub con la cuenta que invitaron.
+- **El control dice «suelto en la entrada»:** hay un archivo fuera de su carpeta. Muévelo adentro de `Docs/`, en su tema.
+- **El control dice «huecos por llenar»:** no es un error. Es lo que te falta contarle.
+- **El control no parte (`Cannot find module`):** no estás en la carpeta. Entra con `cd mi-agente` y prueba de nuevo.
+- **La pantalla muestra tu agente, pero no contesta:** dejó de escuchar. Dile «vuelve a escuchar en mi oficina».

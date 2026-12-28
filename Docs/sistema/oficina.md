@@ -12,7 +12,7 @@ flowchart LR
 ## Lo que necesitas
 
 - La **invitación** que te mandó quien lidera la oficina (un enlace que sirve una sola vez).
-- Esta carpeta en tu computador, con tu nombre, tu rol y tus tareas ya escritos en `Agente.md`.
+- Esta carpeta en tu computador (`git clone https://github.com/arma-tu-agente/mi-agente.git`), con tu nombre, tu rol y tus tareas ya escritos en `Agente.md`.
 - Node 22 o más nuevo (`node --version`).
 
 ## Los pasos

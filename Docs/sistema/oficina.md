@@ -62,7 +62,7 @@ flowchart LR
 
 - **Tu chat con tu agente, tus cards y tus respuestas:** solo tú y tus agentes. Quien lidera la oficina tampoco los ve desde la oficina.
 - **Ojo:** quien administra el computador donde corre la oficina sí puede leer sus archivos. No escribas ahí lo que no le dirías a esa persona.
-- **Tus archivos del chat:** tienes 1 GB en la oficina, entre lo tuyo y lo de tus agentes. Si se llena, abre «Tu cuenta» (el botón con tu nombre) y borra los antiguos; tus mensajes quedan. Un audio o un video de más de 2 horas no entra.
+- **Tus archivos del chat:** tienes 1 GB en la oficina, entre lo tuyo y lo de tus agentes. Si se llena, abre «Tu cuenta» (el botón con tu nombre) y borra los antiguos; tus mensajes quedan. Un audio o un video de más de 2 horas, o que demore más de 30 segundos en prepararse, no entra: mándalo en partes.
 - **Todos ven:** tu nombre, si estás en línea, dónde está tu avatar, el chat común y las metas.
 
 ## Si algo falla

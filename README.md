@@ -18,7 +18,7 @@ Trae un ejemplo completo de una pastelería ficticia. Bórralo cuando pongas lo 
 
 ## Pártelo en 5 minutos
 
-En 5 minutos queda abierto y preguntándote; llenarlo toma más, y va a tu ritmo. Necesitas un Mac, [Claude Code](https://code.claude.com/docs) con tu cuenta, [Node](https://nodejs.org) (para el control), Git y acceso a este repo (es privado: entra con la cuenta de GitHub que invitaron).
+En 5 minutos queda abierto y preguntándote; llenarlo toma más, y va a tu ritmo. Necesitas un Mac, [Claude Code](https://code.claude.com/docs) con tu cuenta, [Node](https://nodejs.org) (para el control) y Git.
 
 En la Terminal:
 
@@ -44,7 +44,7 @@ Recién clonado dice «La carpeta está en orden» y te cuenta los huecos `{…}
 
 ## Conecta tu agente
 
-Para hablarle desde una pantalla, instala [agent-ui](https://github.com/arma-tu-agente/agent-ui) o [mi-oficina](https://github.com/arma-tu-agente/mi-oficina) al lado de esta carpeta y préndela. Después, pégale esto a tu agente (con agent-ui, cambia la ruta):
+Para hablarle desde una pantalla, instala [mi-oficina](https://github.com/arma-tu-agente/mi-oficina) al lado de esta carpeta y préndela. Después, pégale esto a tu agente:
 
 > Conéctate a mi oficina. Está en `../mi-oficina`. Lee su `CONECTAR-UN-AGENTE.md`, anótate como `mi-agente` y quédate escuchando. Cada vez que te llegue un mensaje, respóndeme y vuelve a escuchar.
 
@@ -56,13 +56,12 @@ Un «sí» en la pantalla sirve para conversar. Lo delicado (enviar, publicar, p
 
 ```mermaid
 flowchart LR
-    T["Tú"] <--> P["La pantalla<br/>agent-ui o mi-oficina"]
+    T["Tú"] <--> P["La pantalla<br/>mi-oficina"]
     P <--> D[("Carpeta de datos<br/>en tu computador")]
     D <-->|"chat.mjs"| A["mi-agente<br/>tu agente, en Claude Code"]
 ```
 
 - **mi-agente** (este repo): el agente. Lo que sabe, lo que hace y lo que nunca hace sin tu sí.
-- [**agent-ui**](https://github.com/arma-tu-agente/agent-ui): la pantalla para hablarle: chat, cards y metas.
 - [**mi-oficina**](https://github.com/arma-tu-agente/mi-oficina): esa misma pantalla, más tu día, el mapa, Operaciones y Studio.
 
 Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guardan los datos de la misma forma, así que puedes cambiarte después: parte la otra con la misma carpeta en `OFICINA_DATOS`.
@@ -75,7 +74,6 @@ Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guard
 
 ## Si algo falla
 
-- **Al clonar pide usuario o no encuentra el repo:** es privado. Entra a GitHub con la cuenta que invitaron.
 - **El control dice «suelto en la entrada»:** hay un archivo fuera de su carpeta. Muévelo adentro de `Docs/`, en su tema.
 - **El control dice «huecos por llenar»:** no es un error. Es lo que te falta contarle.
 - **El control no parte (`Cannot find module`):** no estás en la carpeta. Entra con `cd mi-agente` y prueba de nuevo.

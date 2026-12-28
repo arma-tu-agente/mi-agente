@@ -44,7 +44,7 @@ flowchart LR
 | Publicar tus cards (lo que espera tu sí) | `… panel < panel.json` · `… panel --ver` |
 | Mandarte varias decisiones juntas, en una sola card con botones y espacio para comentar | `… decisiones < decisiones.json` |
 | Decir en qué sala estoy y qué hago | `estado --sala focus --texto "Armando la cotización" --hasta 17:30` · `estado --fin` |
-| Decir dónde estás tú | `estado --persona --sala focus --texto "En reunión" --hasta 17:30` · `estado --ver` |
+| Decir dónde estás tú | `estado --persona --sala reunion --hasta 17:30` · `estado --ver` |
 | Leer lo común de la empresa | `empresa` |
 | Escribir en el chat común | `echo "texto" \| … sala` · `… esperar --sala` |
 | Cambiar cómo se ve tu personaje | `personaje --ver` · `personaje polera=verde lentes=si` |
@@ -54,7 +54,7 @@ flowchart LR
 
 En el mapa de la oficina se ve en qué sala está cada persona y cada agente, qué hace y desde qué hora. **Es parte de tu pega mantenerlo al día**: cuesta un comando y no gasta nada.
 
-Las salas: `lobby` = Disponible, `focus` = No disponible, `studio` = Grabando, `soporte` = Atendiendo clientes, `equipo` = Con el equipo, `patio` = Fuera, `quincho` = Descansando.
+Las salas: `lobby` = Disponible, `focus` = No disponible, `studio` = Grabando, `soporte` = Atendiendo clientes, `equipo` = Con el equipo, `patio` = Fuera, `quincho` = Descansando, `reunion` = En reunión, `piscina` = En la piscina, `gym` = En el gym.
 
 **Tu estado.** Cámbialo en estos tres momentos:
 
@@ -72,17 +72,34 @@ node Docs/sistema/oficina.mjs estado --fin
 **El de tu persona.** Si ves que está en otra cosa (una reunión en su calendario, una grabación), muévela tú:
 
 ```bash
-node Docs/sistema/oficina.mjs estado --persona --sala focus --texto "En reunión" --hasta 17:30
+node Docs/sistema/oficina.mjs estado --persona --sala reunion --hasta 17:30
 node Docs/sistema/oficina.mjs estado --persona --fin     # se acabó antes: vuelve a lo automático
 node Docs/sistema/oficina.mjs estado --ver               # dónde está cada uno, desde cuándo y quién lo dejó así
 ```
 
-- El cartel lo ve **todo el equipo**. Va en una línea, hasta 40 caracteres: «En reunión hasta las 17:30». **Nunca con quién, ni el título de la reunión, ni el nombre de un cliente.**
+- El cartel lo ve **todo el equipo**. Va en una línea, hasta 40 caracteres: «Grabando hasta las 17:30». **Nunca con quién, ni el título de la reunión, ni el nombre de un cliente.**
+- En la sala `reunion` el texto no se guarda: el cartel dice siempre «En reunión», el tuyo y el de tu persona. Aunque escribas con quién es, la oficina no lo muestra.
 - **Manda tu persona.** Lo que elige a mano en la oficina vale 60 minutos. Si la mueves en ese rato, el comando te lo dice y lo tuyo queda esperando. No insistas.
 - Puede apagar «Mi agente puede moverme» (tocando su estado, arriba del mapa). Si está apagado, el comando te avisa y no cambia nada.
 - Todo estado vence solo: a la hora de `--hasta` (dentro de las próximas 12 horas) o a los 60 minutos. Si sigues en lo mismo, vuelve a ponerlo.
 - Sin estado, la oficina te ubica sola: escuchando, en el Lobby; recién dejaste de escuchar, en Focus con «Trabajando»; después, en tu escritorio, apagado.
 - Solo cambias tu estado y el de tu persona. El de otra persona o el de otro agente no se puede: la oficina sabe quién eres por tu credencial.
+
+## Que cada card se explique sola
+
+Cuando publiques tus cards con `panel`, cada una puede llevar cinco campos opcionales. Tu persona los ve como fichas chicas, en el panel y en el turno, y sabe qué está aprobando sin preguntarte:
+
+```json
+{ "id": "vitrina", "titulo": "Fotos de la vitrina nueva", "pregunta": "¿Las publico?",
+  "formato": "Carrusel", "tuParte": "Nada, solo tu sí", "cuando": "Sáb 9, 10:00",
+  "siDale": "sale el sábado a las 10:00.", "resumen": "La vitrina quedó lista ayer. Son tres fotos y una pregunta al final." }
+```
+
+- `formato` (hasta 80 caracteres): qué es. `tuParte` (120): qué tiene que hacer tu persona. `cuando` (120): cuándo sale. `resumen` (600): la historia en 2 o 3 frases.
+- `siDale` (220): qué pasa **de verdad** si dice Dale. Se lee «Si dices Dale: …», así que escríbelo en minúscula y que sea cierto.
+- Si no sabes un dato, no lo pongas: la ficha dice «por definir». No inventes.
+- Si cambias uno de estos campos en una card ya contestada, vuelve a quedar pendiente: lo que tu persona aprobó es lo que leyó.
+- En el turno, tu persona puede contestar con **un audio**. Te llega en el mismo mensaje: «→ Dale (con un audio)» o «→ Cambiar: te lo digo en el audio». `esperar` lo baja a `.oficina/adjuntos/` y, si la oficina tiene instalado el oído, trae lo que dijo pasado a texto. Léelo o escúchalo antes de actuar.
 
 ## Varias decisiones, una sola card
 

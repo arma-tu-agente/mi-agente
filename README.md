@@ -1,12 +1,21 @@
-# mi-agente
+<img src="Docs/marca/repo/banner.png" width="100%" alt="Mi agente: un asistente que sabe cómo trabajas">
+
+# Arma tu agente de inteligencia artificial
 
 **La carpeta para armar tu propio agente de IA con el Método Arma Tu Agente, para quien tiene un negocio y no programa.**
 
-¡Tu primer agente parte con una sola tarea!
+¡Tu primer agente parte con una sola tarea! La carpeta es sin costo; Claude Code va con cuenta pagada.
+
+<p align="center">
+  <a href="#pártelo-en-5-minutos"><img src="Docs/marca/repo/boton-partir.png" width="270" alt="Partir en 5 minutos"></a>
+  <a href="#conecta-tu-agente"><img src="Docs/marca/repo/boton-conectar.png" width="270" alt="Ver tu agente en pantalla"></a>
+</p>
 
 ![Una conversación con tu agente, con sus preguntas al costado](Docs/captura.png)
 
-## Qué puedes hacer
+## Los 4 pasos
+
+<img src="Docs/marca/repo/como-se-usa.png" width="100%" alt="Anota, Relata, Monta, Activa">
 
 - **Anota:** escribir quién eres y tus procesos, y elegir **uno** para partir.
 - **Relata:** contarle cómo haces esa tarea y qué nunca puede hacer sin tu sí.
@@ -74,13 +83,32 @@ Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guard
 
 ## Si algo falla
 
+<details>
+<summary>¿Algo no parte? Mira acá</summary>
+
 - **El control dice «suelto en la entrada»:** hay un archivo fuera de su carpeta. Muévelo adentro de `Docs/`, en su tema.
 - **El control dice «huecos por llenar»:** no es un error. Es lo que te falta contarle.
 - **El control no parte (`Cannot find module`):** no estás en la carpeta. Entra con `cd mi-agente` y prueba de nuevo.
 - **La pantalla muestra tu agente, pero no contesta:** dejó de escuchar. Dile «vuelve a escuchar en mi oficina».
+
+</details>
 
 ## Licencia
 
 **Úsala en lo tuyo, también en tu empresa.** Puedes cambiarla y compartirla con esta misma licencia. Lo que no puedes es venderla ni ofrecer con ella un producto o servicio que compita con este o con los de Villelabs.
 
 Es la [PolyForm Shield 1.0.0](LICENSE.md): este resumen ayuda a leerla, pero manda el texto completo. © 2026 Álvaro Villena, Villelabs.
+
+## Sigue armando tu agente
+
+<p align="center">
+  <a href="https://github.com/arma-tu-agente/skills"><img src="Docs/marca/repo/ver-skills.png" width="49%" alt="Skills: menos pega repetida"></a>
+  <a href="https://github.com/arma-tu-agente/agent-ui"><img src="Docs/marca/repo/ver-agent-ui.png" width="49%" alt="Agent UI: conversa con él"></a>
+  <a href="https://github.com/arma-tu-agente/mi-oficina"><img src="Docs/marca/repo/ver-mi-oficina.png" width="49%" alt="Mi Oficina: todo tu equipo"></a>
+  <a href="https://github.com/arma-tu-agente/marketing-skills-arma-tu-agente"><img src="Docs/marca/repo/ver-marketing.png" width="49%" alt="Marketing: qué arreglar primero"></a>
+</p>
+
+<p align="center">
+  <a href="https://villelab.com/arma-tu-agente/productos/"><img src="Docs/marca/repo/boton-productos.png" width="270" alt="Ver todo lo que hay"></a>
+  <a href="https://armatuagente.cl"><img src="Docs/marca/repo/boton-curso.png" width="270" alt="Ir a armatuagente.cl"></a>
+</p>

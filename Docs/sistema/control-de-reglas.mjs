@@ -60,6 +60,8 @@ const ficha = (t) => {
 const SK = '.claude/skills', AG = '.claude/agents'
 for (const s of existe(SK) ? fs.readdirSync(ruta(SK)).filter((x) => !x.startsWith('.')) : []) {
   const f = `${SK}/${s}/SKILL.md`, t = lee(f), fm = ficha(t)
+  // una carpeta vacía (quedó al mover o borrar un skill) no rompe nada: se avisa. Si tiene archivos y le falta SKILL.md, sí es un error
+  if (fs.statSync(ruta(`${SK}/${s}`)).isDirectory() && !fs.readdirSync(ruta(`${SK}/${s}`)).some((x) => x !== '.DS_Store')) { aviso.push(`la carpeta del skill ${s} está vacía: bórrala o escribe su SKILL.md`); continue }
   if (!t) { malo.push(`el skill ${s} no tiene SKILL.md`); continue }
   if (fm.name !== s) malo.push(`${f}: el name de la ficha tiene que ser «${s}»`)
   if (!fm.description) malo.push(`${f}: falta la description (Claude la usa para saber cuándo cargarlo)`)
@@ -125,6 +127,6 @@ const ejemplos = archivos.filter((f) => /Ejemplo/.test(lee(f)) && f !== 'README.
 if (ejemplos) aviso.push(`${ejemplos} archivos todavía traen líneas «Ejemplo»: bórralas cuando pongas lo tuyo`)
 
 // Resultado
-if (aviso.length) console.log('ℹ️  Por llenar\n- ' + aviso.join('\n- '))
+if (aviso.length) console.log('ℹ️  Por llenar o revisar\n- ' + aviso.join('\n- '))
 console.log(malo.length ? '❌ Hay que arreglar\n- ' + malo.join('\n- ') : '✅ La carpeta está en orden')
 process.exit(malo.length ? 1 : 0)

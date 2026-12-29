@@ -71,6 +71,7 @@ flowchart LR
 ```
 
 - **mi-agente** (este repo): el agente. Lo que sabe, lo que hace y lo que nunca hace sin tu sí.
+- [**agent-ui**](https://github.com/arma-tu-agente/agent-ui): la pantalla chica: solo el chat, las cards y las metas.
 - [**mi-oficina**](https://github.com/arma-tu-agente/mi-oficina): esa misma pantalla, más tu día, el mapa, Operaciones y Studio.
 
 Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guardan los datos de la misma forma, así que puedes cambiarte después: parte la otra con la misma carpeta en `OFICINA_DATOS`.

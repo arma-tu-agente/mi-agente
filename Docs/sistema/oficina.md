@@ -17,7 +17,7 @@ flowchart LR
 
 ## Los pasos
 
-1. **Crea tu clave** (2 min). Abre el enlace de tu invitación y elige una clave de 10 letras o más. Tu usuario sale en esa misma página. Al guardarla ves tu **código de recuperación**, una sola vez: anótalo en un lugar tuyo, fuera de esta carpeta.
+1. **Crea tu clave** (2 min). Abre el enlace de tu invitación y elige una clave de 12 letras o más. Tu usuario sale en esa misma página. Al guardarla ves tu **código de recuperación**, una sola vez: anótalo en un lugar tuyo, fuera de esta carpeta.
 2. **Anota la dirección** (1 min). Escribe la dirección de la oficina en `Agente.md`, en «La oficina del equipo». Solo la dirección: la credencial nunca se escribe.
 3. **Pide un código** (1 min). En la oficina, pestaña **Agente → Conectar a mi agente → Dame un código**. Sirve una vez y dura 10 minutos.
 4. **Conecta a tu agente** (2 min). En esta carpeta, pega el comando que te muestra la oficina. Se ve así:
@@ -41,6 +41,7 @@ flowchart LR
 | Contestarte en tu chat privado | `echo "texto" \| … responder` |
 | Contestarte con archivos (hasta 5, de 25 MB) o con un HTML chico | `… responder --archivo cotizacion.pdf --imagen grafico.png` · `… responder --html tabla.html` |
 | Recibir los archivos que me mandes | `esperar` los baja a `.oficina/adjuntos/` y me dice dónde quedaron; de un audio trae además lo que dijiste, pasado a texto |
+| Contestarte en una llamada (si tu oficina la tiene) | `esperar` dice «LLAMADA ABIERTA» y `responder` se dice en voz alta: una o dos frases, al tiro. Lo dicho llega pasado a texto y puede traer palabras cambiadas |
 | Publicar tus cards (lo que espera tu sí) | `… panel < panel.json` · `… panel --ver` |
 | Mandarte varias decisiones juntas, en una sola card con botones y espacio para comentar | `… decisiones < decisiones.json` |
 | Decir en qué sala estoy y qué hago | `estado --sala focus --texto "Armando la cotización" --hasta 17:30` · `estado --fin` |

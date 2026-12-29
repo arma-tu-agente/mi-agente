@@ -78,3 +78,9 @@ Parte con mi-agente y **una** pantalla. Las dos usan los mismos comandos y guard
 - **El control dice «huecos por llenar»:** no es un error. Es lo que te falta contarle.
 - **El control no parte (`Cannot find module`):** no estás en la carpeta. Entra con `cd mi-agente` y prueba de nuevo.
 - **La pantalla muestra tu agente, pero no contesta:** dejó de escuchar. Dile «vuelve a escuchar en mi oficina».
+
+## Licencia
+
+**Úsala en lo tuyo, también en tu empresa.** Puedes cambiarla y compartirla con esta misma licencia. Lo que no puedes es venderla ni ofrecer con ella un producto o servicio que compita con este o con los de Villelabs.
+
+Es la [PolyForm Shield 1.0.0](LICENSE.md): este resumen ayuda a leerla, pero manda el texto completo. © 2026 Álvaro Villena, Villelabs.
